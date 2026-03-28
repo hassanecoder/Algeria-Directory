@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For fluid page transitions and rich micro-interactions"
+  "clsx": "For conditional tailwind class merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+  "@workspace/api-client-react": "Generated API hooks"
+
+images:
+  - path: "artifacts/algeria-directory/public/images/hero-bg.png"
+    description: "Modern beautiful Algerian architecture mixed with Mediterranean elements, bright warm sunlight, terracotta and deep blue accents, highly stylized, clean composition suitable for a website background, no text"
+    aspect_ratio: "16:9"
+  - path: "artifacts/algeria-directory/public/images/pattern.png"
+    description: "Subtle geometric Islamic star tile pattern, low contrast, monochrome light warm sand color, seamless texture"
+    aspect_ratio: "1:1"
+
+notes:
+  - API hooks are imported from @workspace/api-client-react
+  - Using framer-motion for all complex animations
+  - UI relies heavily on Tailwind CSS v4 variables

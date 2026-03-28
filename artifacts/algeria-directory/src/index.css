@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+:root {
+  /* Mediterranean Warmth Theme */
+  --background: 40 33% 98%;      /* Warm Sand #FCFAF8 */
+  --foreground: 220 40% 15%;     /* Deep Navy #172033 */
+  
+  --primary: 198 75% 35%;        /* Mediterranean Teal/Blue #16648C */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 40 20% 90%;       /* Light Sand #EBE6DF */
+  --secondary-foreground: 220 40% 15%;
+  
+  --accent: 15 80% 55%;          /* Terracotta #EB6534 */
+  --accent-foreground: 0 0% 100%;
+  
+  --muted: 40 15% 94%;           /* Very Light Grayish Sand */
+  --muted-foreground: 215 16% 47%;
+  
+  --card: 0 0% 100%;             /* White */
+  --card-foreground: 220 40% 15%;
+  
+  --border: 40 20% 88%;
+  --ring: 198 75% 35%;
+}
+
+.dark {
+  --background: 220 40% 10%;
+  --foreground: 40 33% 98%;
+  
+  --primary: 198 75% 45%;
+  --primary-foreground: 220 40% 10%;
+  
+  --secondary: 220 30% 18%;
+  --secondary-foreground: 40 33% 98%;
+  
+  --accent: 15 80% 60%;
+  --accent-foreground: 0 0% 100%;
+  
+  --muted: 220 30% 15%;
+  --muted-foreground: 215 20% 70%;
+  
+  --card: 220 35% 13%;
+  --card-foreground: 40 33% 98%;
+  
+  --border: 220 30% 20%;
+  --ring: 198 75% 45%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    background-image: url('/images/pattern.png');
+    background-repeat: repeat;
+    background-size: 400px;
+    background-attachment: scroll;
+    background-blend-mode: multiply;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight font-bold;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full border-2 border-background;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Glassmorphism utility */
+.glass {
+  @apply bg-background/80 backdrop-blur-lg border border-border/50 shadow-xl;
+}
+.glass-dark {
+  @apply bg-foreground/90 backdrop-blur-xl border border-white/10 shadow-2xl;
+}

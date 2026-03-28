@@ -1,15 +1,21 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Algeria Business Directory API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: wilayas
+    description: Wilaya (province) operations
+  - name: businesses
+    description: Business listing operations
+  - name: categories
+    description: Business category operations
+
 paths:
   /healthz:
     get:
@@ -24,6 +30,162 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /wilayas:
+    get:
+      operationId: listWilayas
+      tags: [wilayas]
+      summary: List all wilayas
+      description: Returns all 58 Algerian wilayas with business count
+      responses:
+        "200":
+          description: List of wilayas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Wilaya"
+
+  /wilayas/{id}:
+    get:
+      operationId: getWilaya
+      tags: [wilayas]
+      summary: Get a wilaya by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Wilaya details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WilayaDetail"
+        "404":
+          description: Wilaya not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List all business categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /businesses:
+    get:
+      operationId: listBusinesses
+      tags: [businesses]
+      summary: List businesses with optional filters
+      parameters:
+        - name: wilayaId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: categoryId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: featured
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Paginated list of businesses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessList"
+
+  /businesses/{id}:
+    get:
+      operationId: getBusiness
+      tags: [businesses]
+      summary: Get business by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Business details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessDetail"
+        "404":
+          description: Business not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /businesses/featured:
+    get:
+      operationId: getFeaturedBusinesses
+      tags: [businesses]
+      summary: Get featured businesses
+      responses:
+        "200":
+          description: List of featured businesses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Business"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [businesses]
+      summary: Get directory statistics
+      responses:
+        "200":
+          description: Directory stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +196,239 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    Wilaya:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        nameFr:
+          type: string
+        region:
+          type: string
+        capital:
+          type: string
+        population:
+          type: integer
+        area:
+          type: number
+        businessCount:
+          type: integer
+      required:
+        - id
+        - code
+        - name
+        - nameAr
+        - nameFr
+        - region
+        - capital
+        - businessCount
+
+    WilayaDetail:
+      allOf:
+        - $ref: "#/components/schemas/Wilaya"
+        - type: object
+          properties:
+            businesses:
+              type: array
+              items:
+                $ref: "#/components/schemas/Business"
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        nameFr:
+          type: string
+        icon:
+          type: string
+        businessCount:
+          type: integer
+      required:
+        - id
+        - name
+        - nameAr
+        - nameFr
+        - icon
+        - businessCount
+
+    Business:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nameAr:
+          type: string
+        description:
+          type: string
+        categoryId:
+          type: integer
+        categoryName:
+          type: string
+        categoryIcon:
+          type: string
+        wilayaId:
+          type: integer
+        wilayaName:
+          type: string
+        wilayaCode:
+          type: integer
+        address:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        website:
+          type: string
+        rating:
+          type: number
+        reviewCount:
+          type: integer
+        isFeatured:
+          type: boolean
+        isVerified:
+          type: boolean
+        latitude:
+          type: number
+        longitude:
+          type: number
+        logoUrl:
+          type: string
+        coverUrl:
+          type: string
+        openingHours:
+          type: string
+        socialMedia:
+          type: object
+          properties:
+            facebook:
+              type: string
+            instagram:
+              type: string
+            linkedin:
+              type: string
+            twitter:
+              type: string
+      required:
+        - id
+        - name
+        - description
+        - categoryId
+        - categoryName
+        - categoryIcon
+        - wilayaId
+        - wilayaName
+        - wilayaCode
+        - address
+        - isFeatured
+        - isVerified
+        - rating
+        - reviewCount
+
+    BusinessDetail:
+      allOf:
+        - $ref: "#/components/schemas/Business"
+        - type: object
+          properties:
+            relatedBusinesses:
+              type: array
+              items:
+                $ref: "#/components/schemas/Business"
+
+    BusinessList:
+      type: object
+      properties:
+        businesses:
+          type: array
+          items:
+            $ref: "#/components/schemas/Business"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+      required:
+        - businesses
+        - total
+        - page
+        - limit
+        - totalPages
+
+    Stats:
+      type: object
+      properties:
+        totalBusinesses:
+          type: integer
+        totalWilayas:
+          type: integer
+        totalCategories:
+          type: integer
+        featuredBusinesses:
+          type: integer
+        verifiedBusinesses:
+          type: integer
+        topWilayas:
+          type: array
+          items:
+            type: object
+            properties:
+              wilayaId:
+                type: integer
+              wilayaName:
+                type: string
+              businessCount:
+                type: integer
+            required:
+              - wilayaId
+              - wilayaName
+              - businessCount
+        topCategories:
+          type: array
+          items:
+            type: object
+            properties:
+              categoryId:
+                type: integer
+              categoryName:
+                type: string
+              businessCount:
+                type: integer
+            required:
+              - categoryId
+              - categoryName
+              - businessCount
+      required:
+        - totalBusinesses
+        - totalWilayas
+        - totalCategories
+        - featuredBusinesses
+        - verifiedBusinesses
+        - topWilayas
+        - topCategories
