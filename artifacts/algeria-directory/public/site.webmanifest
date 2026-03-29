@@ -1,0 +1,21 @@
+{
+  "name": "Algeria Business Directory",
+  "short_name": "DZ Directory",
+  "description": "Comprehensive Algeria business directory. Find local companies, services, restaurants, and professionals across all 58 wilayas. Your go-to guide for Algerian businesses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0369A1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ]
+}
