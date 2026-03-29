@@ -2,10 +2,20 @@ import { db, wilayasTable, categoriesTable, businessesTable } from "@workspace/d
 import { sql } from "drizzle-orm";
 
 async function seed() {
-  console.log("Seeding database...");
+  const seedMode = process.env.SEED_MODE === "bootstrap" ? "bootstrap" : "reset";
+  console.log(`Seeding database in ${seedMode} mode...`);
 
-  // Clear existing data
-  await db.execute(sql`TRUNCATE businesses, categories, wilayas RESTART IDENTITY CASCADE`);
+  if (seedMode === "bootstrap") {
+    const existing = await db.select().from(businessesTable).limit(1);
+    if (existing.length > 0) {
+      console.log("Bootstrap seed skipped; businesses already present");
+      return;
+    }
+  }
+
+  if (seedMode === "reset") {
+    await db.execute(sql`TRUNCATE businesses, categories, wilayas RESTART IDENTITY CASCADE`);
+  }
 
   // === WILAYAS (all 58) ===
   const wilayasData = [
